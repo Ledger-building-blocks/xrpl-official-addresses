@@ -28,7 +28,7 @@ if (!r.ok) showWarning(r.problems);
 
 ## How it's been tested
 
-`npm test`: **6 attacks, all blocked** (website takeovers, a brand-new or single-key "root", look-alike domains). The full suite adds poisoned toml files, special-name tricks, timing tests and random-input stress tests.
+`npm test`: **13 attacks, all blocked**, and 5 honest checks (website takeovers; a brand-new, single-key or secretly single-key "root"; look-alike domains, including ones written entirely in another alphabet; apps that never built the real root in). The full suite adds poisoned toml files, special-name tricks, timing tests and random-input stress tests.
 
 ## Where this can go next
 
@@ -39,7 +39,7 @@ if (!r.ok) showWarning(r.problems);
 
 ## Part of XRPL Building Blocks
 
-This add-on is one piece of [XRPL Building Blocks](https://github.com/Ledger-building-blocks/xrpl-building-blocks), open tools for putting real-world money flows on the XRP Ledger so anyone can follow a dollar. That repository has every add-on together, the full attack suite (613 attacks, all blocked), a Testnet runner and the threat model. The watchdog that reads the ledger for warning signs is [Ledger Watch](https://github.com/Ledger-watch/ledger-watch).
+This add-on is one piece of [XRPL Building Blocks](https://github.com/Ledger-building-blocks/xrpl-building-blocks), open tools for putting real-world money flows on the XRP Ledger so anyone can follow a dollar. That repository has every add-on together, the full attack suite (619 attacks, all blocked), a Testnet runner and the threat model. The watchdog that reads the ledger for warning signs is [Ledger Watch](https://github.com/Ledger-watch/ledger-watch).
 
 **Status:** this is the core, not the finished building. It's tested hard but not yet audited by an outside firm. Use it on Testnet first. Ideas, issues and forks are welcome.
 
