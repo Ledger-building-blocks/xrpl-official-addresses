@@ -1,0 +1,48 @@
+# XRPL Official Addresses
+
+Stop a hacked or fake website from swapping in a thief's address.
+
+## Why this exists
+
+When a website is hijacked (the 2024 wave of domain takeovers hit several well-known crypto projects), the attacker controls everything on it: the page, the address and any file that "proves" the address is real. The only thing they can't fake is the organization's own record on the ledger. This add-on checks an address against that record, and against the website, before anyone sends money.
+
+## What's inside
+
+`blocks/official-addresses.js`: an address is accepted only if all three line up:
+
+1. It's listed in the site's `xrp-ledger.toml`.
+2. The account's Domain on the ledger points back to the site.
+3. It's in the official list published on the ledger by the organization's **root account**.
+
+The root account must be built into your app, never read from the website, and is itself checked on the ledger. It must be board-controlled with its master key off, and at least 90 days old, which an account made during a takeover can't be. Look-alike domains (mixed alphabets) are refused.
+
+## Quick start
+
+```js
+import { verifyAgainstRoot } from "./blocks/official-addresses.js";
+
+const r = await verifyAgainstRoot(client, address, { rootAddress: ROOT_BUILT_INTO_APP, pinnedRoots: [ROOT_BUILT_INTO_APP],
+  tomlText, ledgerDomainHex, expectedDomain: "your-org.org" });
+if (!r.ok) showWarning(r.problems);
+```
+
+## How it's been tested
+
+`npm test`: **6 attacks, all blocked** (website takeovers, a brand-new or single-key "root", look-alike domains). The full suite adds poisoned toml files, special-name tricks, timing tests and random-input stress tests.
+
+## Where this can go next
+
+- Wallet integrations that run this check automatically.
+- Browser extensions.
+- A shared registry of official roots.
+- QR codes that carry the root and the address together.
+
+## Part of XRPL Building Blocks
+
+This add-on is one piece of [XRPL Building Blocks](https://github.com/Ledger-building-blocks/xrpl-building-blocks), open tools for putting real-world money flows on the XRP Ledger so anyone can follow a dollar. That repository has every add-on together, the full attack suite (613 attacks, all blocked), a Testnet runner and the threat model. The watchdog that reads the ledger for warning signs is [Ledger Watch](https://github.com/Ledger-watch/ledger-watch).
+
+**Status:** this is the core, not the finished building. It's tested hard but not yet audited by an outside firm. Use it on Testnet first. Ideas, issues and forks are welcome.
+
+## License
+
+Apache-2.0. See `LICENSE`.
