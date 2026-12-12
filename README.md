@@ -1,5 +1,7 @@
 # XRPL Official Addresses
 
+[![tests](https://github.com/Ledger-building-blocks/xrpl-official-addresses/actions/workflows/test.yml/badge.svg)](https://github.com/Ledger-building-blocks/xrpl-official-addresses/actions/workflows/test.yml)
+
 Stop a hacked or fake website from swapping in a thief's address.
 
 ## Why this exists
