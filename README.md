@@ -2,6 +2,8 @@
 
 [![tests](https://github.com/Ledger-building-blocks/xrpl-official-addresses/actions/workflows/test.yml/badge.svg)](https://github.com/Ledger-building-blocks/xrpl-official-addresses/actions/workflows/test.yml)
 
+> **Status: Testnet only. Not audited.** These blocks have been attacked on purpose, many times, and every hole found was fixed and written up in the changelog. That is not a security audit, and no outside auditor has reviewed this code yet. Don't put real money through it.
+
 Stop a hacked or fake website from swapping in a thief's address.
 
 ## Why this exists
