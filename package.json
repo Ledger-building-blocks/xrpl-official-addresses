@@ -1,11 +1,12 @@
 {
   "name": "xrpl-official-addresses",
   "version": "0.1.0",
-  "description": "",
+  "description": "Stops a hacked or look-alike website from swapping in a thief's XRP Ledger address. Testnet only, not audited.",
+  "homepage": "https://github.com/Ledger-building-blocks/xrpl-official-addresses#readme",
   "type": "module",
   "license": "Apache-2.0",
   "scripts": {
-    "test": "node test/boundaries.test.js && node test/attacks46.test.js && node test/attacks62.test.js && node test/attacks76.test.js"
+    "test": "node scripts/run-tests.mjs"
   },
   "dependencies": {
     "xrpl": "5.4.0"
