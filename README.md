@@ -32,7 +32,7 @@ if (!r.ok) showWarning(r.problems);
 
 ## How it's been tested
 
-`npm test`: **20 attacks, all blocked**, and 6 honest checks (website takeovers; a brand-new, single-key or secretly single-key "root"; look-alike domains, including ones written entirely in another alphabet; apps that never built the real root in). The full suite adds poisoned toml files, special-name tricks, timing tests and random-input stress tests.
+`npm test`: **135 attacks, all blocked**, and 27 honest checks (website takeovers; a brand-new, single-key or secretly single-key "root"; look-alike domains, including ones written entirely in another alphabet; apps that never built the real root in). The full suite adds poisoned toml files, special-name tricks, timing tests and random-input stress tests.
 
 ## Where this can go next
 

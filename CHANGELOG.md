@@ -2,6 +2,25 @@
 
 Every fix here was found by a round of deliberate attacks against the code, run after the previous round's fixes. Holes are listed only after they're fixed, and each fix comes with a test that proves it.
 
+## Round 84 (December 2026): the first outside review by a second AI
+
+A second AI (not the one that wrote this code) was given the add-on cold and asked to break it. It read the code, wrote its own attacks, ran them, and then switched checks off one at a time to see whether the tests noticed. Several attacks got through, and many single checks could be switched off without any test in this add-on noticing. All of that is fixed here, and each fix is a test that fails on the old code. This entry covers what could be read from the review's summary; its full report may add more.
+
+**Official addresses**
+
+- **A revoked address could come back to life.** The finder of the newest official list read only the first memo of each transaction, took the first list in whatever order the server sent the history, and accepted entries that weren't validated or carried no result. Now every memo and every page is read, the newest list is chosen by its place on the ledger, and only a validated success counts.
+- An empty expected domain used to "match" an account with no Domain at all.
+- The two headline checks (listed in the organization's file; the account's Domain matches) each have their own tests now; before, every test passed both at once, so either could have been deleted unnoticed.
+
+Every check in this add-on's own code now has a test that notices if it is switched off (re-run after the fixes: all noticed, apart from ones that give the same answer either way). The shared sending code also refuses a fee that isn't a plain whole number of drops.
+
+**Official addresses (from the full report)**
+
+- **One account listed three times passed as a board of three**, and a signer with weight 0 was counted as a person. Signers are counted as different accounts that can actually sign.
+- **A read that failed threw an error instead of answering no** (a flooded history with no own-chain to fall back on, or two lists that can't be told apart). `verifyAgainstRoot` now answers with the reason.
+- **The website file's keys were read in any letter case**, so `ADDRESS = "..."` counted as a listing that every standard reader would skip. Keys are case-sensitive now, as the file format says. **This changes behaviour** for a file that writes its keys in capitals.
+- Each remaining leg of the check (master key off, a list was published, the list came from the root itself, the network filter) has its own test.
+
 ## Packaging: the README's test counts now check themselves
 
 - `npm test` now runs `scripts/run-tests.mjs`, which runs every test file, counts the attacks blocked and the honest-use checks that ran, and fails if the README states different numbers. An outside reviewer found several READMEs had fallen behind the tests; with this, a README that is off fails the build.
