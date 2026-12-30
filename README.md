@@ -26,13 +26,15 @@ The root account must be built into your app, never read from the website, and i
 import { verifyAgainstRoot } from "./blocks/official-addresses.js";
 
 const r = await verifyAgainstRoot(client, address, { rootAddress: ROOT_BUILT_INTO_APP, pinnedRoots: [ROOT_BUILT_INTO_APP],
-  tomlText, ledgerDomainHex, expectedDomain: "your-org.org" });
+  tomlText, expectedDomain: "your-org.org" });   // the account's Domain is read from the ledger
 if (!r.ok) showWarning(r.problems);
 ```
 
+**For real donations, ask more than one server.** `client` can be `quorumClient([a, b])` from `blocks/ledger-quorum.js`, made of servers run by different people. A single server can lie about every part of this check at once.
+
 ## How it's been tested
 
-`npm test`: **135 attacks, all blocked**, and 27 honest checks (website takeovers; a brand-new, single-key or secretly single-key "root"; look-alike domains, including ones written entirely in another alphabet; apps that never built the real root in). The full suite adds poisoned toml files, special-name tricks, timing tests and random-input stress tests.
+`npm test`: **148 attacks, all blocked**, and 31 honest checks (website takeovers; a brand-new, single-key or secretly single-key "root"; look-alike domains, including ones written entirely in another alphabet; apps that never built the real root in). The full suite adds poisoned toml files, special-name tricks, timing tests and random-input stress tests.
 
 ## Where this can go next
 

@@ -2,6 +2,21 @@
 
 Every fix here was found by a round of deliberate attacks against the code, run after the previous round's fixes. Holes are listed only after they're fixed, and each fix comes with a test that proves it.
 
+## Round 85 (December 30, 2026): five AIs read it side by side
+
+Every finding was tried on the code as it was before anything was changed. Several were wrong or already covered, and nothing was changed for those.
+
+**Official addresses** (13 attacks, 11 got through before; 4 honest checks)
+
+- **The page said what the account's Domain was.** `verifyAgainstRoot` now reads it from the ledger. `ledgerDomainHex` is ignored.
+- **Nothing checked which network the server was on.** A Testnet list could have passed for the main network. The server must be on the network you name (`networkId` for any other network).
+- **A root that was deleted and made again** kept its old history, so it passed as old. And its age was measured with this device's clock.
+- The root's settings, signers and history must come from a validated ledger.
+- Text inside a long description in the website's file could be read as an account.
+- One claim was checked on the real ledger and was wrong: the newer API does give a transaction's date.
+
+**One server can still lie about everything at once.** `ledger-quorum.js` is included now: pass `quorumClient([a, b])`, made of servers run by different people, wherever a client goes. Tested with one honest and one lying server.
+
 ## Shared helpers brought up to date (December 30, 2026)
 
 Five AIs reviewed other add-ons that use the same helper files. What they found there is fixed here too, before this add-on gets a review of its own. The attacks are in the tests of the add-on each was found in; this add-on's own tests all pass with the new files.
